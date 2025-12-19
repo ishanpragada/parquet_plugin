@@ -483,3 +483,5 @@ THR_LOCK_DATA **ha_parquet::store_lock(THD *thd, THR_LOCK_DATA **to,
     *to++ = &lock_data_;
     return to;
 }
+
+// [PR#3]: confirmed MariaDB 11.4+ vtable layout; MYSQL_VERSION_ID guard added to CMakeLists.txt

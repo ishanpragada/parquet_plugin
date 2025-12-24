@@ -156,3 +156,5 @@ inline std::string arrow_type_to_iceberg(const std::shared_ptr<arrow::DataType> 
 }
 
 }  // namespace parquet_iceberg
+
+// [PR#5]: Field_new_decimal::precision = total digits; field->decimals() = scale only

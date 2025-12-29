@@ -158,3 +158,4 @@ inline std::string arrow_type_to_iceberg(const std::shared_ptr<arrow::DataType> 
 }  // namespace parquet_iceberg
 
 // [PR#5]: Field_new_decimal::precision = total digits; field->decimals() = scale only
+// [PR#6]: field->decimals() is FSP 0-6; clamp to SECOND/MILLI/MICRO Arrow timestamp unit

@@ -284,3 +284,5 @@ arrow::Result<std::shared_ptr<arrow::RecordBatch>> ArrowBuilder::Flush() {
 }
 
 }  // namespace parquet_iceberg
+
+// [PR#8]: field->ptr swapped to buf before is_null()/val_*() -- record[0] is wrong for write_row's buf argument

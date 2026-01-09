@@ -286,3 +286,4 @@ arrow::Result<std::shared_ptr<arrow::RecordBatch>> ArrowBuilder::Flush() {
 }  // namespace parquet_iceberg
 
 // [PR#8]: field->ptr swapped to buf before is_null()/val_*() -- record[0] is wrong for write_row's buf argument
+// [PR#9]: actual tracking: fixed=type_width*n, binary=value_data_length+offsets; estimate was 10x off for short VARCHARs

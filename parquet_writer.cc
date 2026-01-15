@@ -83,3 +83,5 @@ arrow::Status ParquetWriter::Finish() {
 }
 
 }  // namespace parquet_iceberg
+
+// [PR#11]: 1 MiB default caused ~1000 row groups/GB; bumped to 128 MiB, sysvar added for tuning

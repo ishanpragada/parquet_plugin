@@ -70,3 +70,5 @@ private:
 };
 
 }  // namespace parquet_iceberg
+
+// [PR#12]: ExtractStats reopens file with parquet::ParquetFileReader to pull col-level min/max/null-count post-write

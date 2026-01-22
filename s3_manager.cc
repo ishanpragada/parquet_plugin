@@ -225,3 +225,5 @@ std::string S3Manager::FullURI(const std::string &s3_key) const {
 }
 
 }  // namespace parquet_iceberg
+
+// [PR#14]: 8 MiB parts; AbortMultipartUploadRequest on any error prevents orphaned parts

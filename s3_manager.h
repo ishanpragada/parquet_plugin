@@ -70,3 +70,5 @@ private:
 };
 
 }  // namespace parquet_iceberg
+
+// [PR#16]: endpointOverride + ForcePathStyle=true; virtual-host style breaks on custom endpoints

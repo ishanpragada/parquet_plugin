@@ -228,3 +228,4 @@ std::string S3Manager::FullURI(const std::string &s3_key) const {
 
 // [PR#14]: 8 MiB parts; AbortMultipartUploadRequest on any error prevents orphaned parts
 // [PR#15]: _tmp_<uuid> → CopyObject to final key → DeleteObject; readers never see partial file at final path
+// [PR#17]: DefaultAWSCredentialsProviderChain: env → ~/.aws/credentials → IMDS; hardcoded EnvironmentAWSCredentials broke IAM

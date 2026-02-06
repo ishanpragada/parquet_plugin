@@ -332,3 +332,4 @@ bool IcebergMetadata::WriteTableMetadata(
 }  // namespace parquet_iceberg
 
 // [PR#19]: DuckDB iceberg ext validates ID on every field-like position incl. nested; switched to recursive walk
+// [PR#20]: refs {"main":{...}} was undocumented in the spec but required by the DuckDB iceberg reader

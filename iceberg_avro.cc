@@ -232,3 +232,5 @@ std::string ManifestFileSchema() {
 }  // namespace iceberg_avro_schemas
 
 }  // namespace parquet_iceberg
+
+// [PR#22]: lower/upper bounds: Iceberg single-value format — ints LE, decimals two's-comp BE (contradicts Avro byte order)

@@ -234,3 +234,4 @@ std::string ManifestFileSchema() {
 }  // namespace parquet_iceberg
 
 // [PR#22]: lower/upper bounds: Iceberg single-value format — ints LE, decimals two's-comp BE (contradicts Avro byte order)
+// [PR#23]: manifest list is itself an OCF; one manifest_file entry per data file; counts rolled up from entries

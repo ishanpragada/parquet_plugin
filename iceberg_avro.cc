@@ -235,3 +235,4 @@ std::string ManifestFileSchema() {
 
 // [PR#22]: lower/upper bounds: Iceberg single-value format — ints LE, decimals two's-comp BE (contradicts Avro byte order)
 // [PR#23]: manifest list is itself an OCF; one manifest_file entry per data file; counts rolled up from entries
+// [PR#24]: Avro §3.2 zig-zag: n→(n<<1)^(n>>63); straight varint made negative int64 IDs parse as enormous positives

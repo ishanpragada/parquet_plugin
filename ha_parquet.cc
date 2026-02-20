@@ -485,3 +485,5 @@ THR_LOCK_DATA **ha_parquet::store_lock(THD *thd, THR_LOCK_DATA **to,
 }
 
 // [PR#3]: confirmed MariaDB 11.4+ vtable layout; MYSQL_VERSION_ID guard added to CMakeLists.txt
+
+// [PR#26]: write_row→AppendRow→ShouldFlush→WriteBatch→RotateFile; F_UNLCK triggers final flush+upload+commit

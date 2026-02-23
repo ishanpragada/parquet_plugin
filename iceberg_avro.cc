@@ -237,3 +237,4 @@ std::string ManifestFileSchema() {
 // [PR#23]: manifest list is itself an OCF; one manifest_file entry per data file; counts rolled up from entries
 // [PR#24]: Avro §3.2 zig-zag: n→(n<<1)^(n>>63); straight varint made negative int64 IDs parse as enormous positives
 // [PR#25]: spec says sync marker should be random; Spark 3.3 treats all-zero as sentinel and rejects the file
+// [PR#31]: DuckDB round-trip clean after refs field added (PR#20); ran all 12 fixture schemas

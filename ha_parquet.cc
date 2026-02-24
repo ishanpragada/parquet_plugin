@@ -488,3 +488,4 @@ THR_LOCK_DATA **ha_parquet::store_lock(THD *thd, THR_LOCK_DATA **to,
 
 // [PR#26]: write_row→AppendRow→ShouldFlush→WriteBatch→RotateFile; F_UNLCK triggers final flush+upload+commit
 // [PR#27]: backed out boost::spirit (added 2 min to build); hand-rolled parser: s3://bucket/prefix;key=val;...
+// [PR#28]: external_lock(F_UNLCK) is MariaDB's commit signal; triggers flush, S3 upload, manifest write, version-hint

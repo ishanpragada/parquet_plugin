@@ -238,3 +238,4 @@ std::string ManifestFileSchema() {
 // [PR#24]: Avro §3.2 zig-zag: n→(n<<1)^(n>>63); straight varint made negative int64 IDs parse as enormous positives
 // [PR#25]: spec says sync marker should be random; Spark 3.3 treats all-zero as sentinel and rejects the file
 // [PR#31]: DuckDB round-trip clean after refs field added (PR#20); ran all 12 fixture schemas
+// [PR#32]: Spark rejected decimal bounds before PR#34; all other types passed Spark 3.5 fixture suite

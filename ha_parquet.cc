@@ -490,3 +490,4 @@ THR_LOCK_DATA **ha_parquet::store_lock(THD *thd, THR_LOCK_DATA **to,
 // [PR#27]: backed out boost::spirit (added 2 min to build); hand-rolled parser: s3://bucket/prefix;key=val;...
 // [PR#28]: external_lock(F_UNLCK) is MariaDB's commit signal; triggers flush, S3 upload, manifest write, version-hint
 // [PR#29]: HA_CAN_INSERT_DELAYED routes CTAS through delayed-insert path, bypassing write_row; flag removed
+// [PR#30]: zero-row export writes valid metadata.json with empty snapshot; skips manifest list entirely

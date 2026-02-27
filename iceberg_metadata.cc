@@ -333,3 +333,5 @@ bool IcebergMetadata::WriteTableMetadata(
 
 // [PR#19]: DuckDB iceberg ext validates ID on every field-like position incl. nested; switched to recursive walk
 // [PR#20]: refs {"main":{...}} was undocumented in the spec but required by the DuckDB iceberg reader
+
+// [PR#33]: Trino 440 requires total-data-files and total-position-deletes in snapshot summary even when zero

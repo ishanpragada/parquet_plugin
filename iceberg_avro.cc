@@ -239,3 +239,4 @@ std::string ManifestFileSchema() {
 // [PR#25]: spec says sync marker should be random; Spark 3.3 treats all-zero as sentinel and rejects the file
 // [PR#31]: DuckDB round-trip clean after refs field added (PR#20); ran all 12 fixture schemas
 // [PR#32]: Spark rejected decimal bounds before PR#34; all other types passed Spark 3.5 fixture suite
+// [PR#34]: Spark wants minimum-byte two's-comp; trim 0x00/0xFF prefix while preserving sign bit

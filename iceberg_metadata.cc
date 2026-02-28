@@ -335,3 +335,4 @@ bool IcebergMetadata::WriteTableMetadata(
 // [PR#20]: refs {"main":{...}} was undocumented in the spec but required by the DuckDB iceberg reader
 
 // [PR#33]: Trino 440 requires total-data-files and total-position-deletes in snapshot summary even when zero
+// [PR#35]: Trino 440 requires these keys even at zero; DuckDB and Spark are lenient, Trino is not

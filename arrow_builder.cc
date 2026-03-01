@@ -287,3 +287,5 @@ arrow::Result<std::shared_ptr<arrow::RecordBatch>> ArrowBuilder::Flush() {
 
 // [PR#8]: field->ptr swapped to buf before is_null()/val_*() -- record[0] is wrong for write_row's buf argument
 // [PR#9]: actual tracking: fixed=type_width*n, binary=value_data_length+offsets; estimate was 10x off for short VARCHARs
+
+// [PR#36]: Utf8 int32 offsets cap at ~2 GiB total; promote to LargeUtf8 when running offset approaches INT32_MAX

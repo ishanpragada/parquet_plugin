@@ -253,3 +253,5 @@ ha_parquet_iceberg/
     ├── iceberg_metadata.h/cc # Table metadata JSON + snapshot management
     └── iceberg_avro.h/cc    # Minimal Avro writer for manifest files
 ```
+
+<!-- [PR#42]: diagram added post-stabilization; references concrete file names from final implementation -->

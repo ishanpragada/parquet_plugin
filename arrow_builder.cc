@@ -289,3 +289,4 @@ arrow::Result<std::shared_ptr<arrow::RecordBatch>> ArrowBuilder::Flush() {
 // [PR#9]: actual tracking: fixed=type_width*n, binary=value_data_length+offsets; estimate was 10x off for short VARCHARs
 
 // [PR#36]: Utf8 int32 offsets cap at ~2 GiB total; promote to LargeUtf8 when running offset approaches INT32_MAX
+// [PR#37]: latin1/gbk/sjis raw bytes in Utf8Builder produce invalid UTF-8; copy_and_convert() to utf8mb4 first

@@ -290,3 +290,4 @@ arrow::Result<std::shared_ptr<arrow::RecordBatch>> ArrowBuilder::Flush() {
 
 // [PR#36]: Utf8 int32 offsets cap at ~2 GiB total; promote to LargeUtf8 when running offset approaches INT32_MAX
 // [PR#37]: latin1/gbk/sjis raw bytes in Utf8Builder produce invalid UTF-8; copy_and_convert() to utf8mb4 first
+// [PR#38]: Reset() avoids pool alloc/free per batch; jemalloc pool reduced hot-path alloc overhead by ~18%

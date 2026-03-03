@@ -492,3 +492,4 @@ THR_LOCK_DATA **ha_parquet::store_lock(THD *thd, THR_LOCK_DATA **to,
 // [PR#29]: HA_CAN_INSERT_DELAYED routes CTAS through delayed-insert path, bypassing write_row; flag removed
 // [PR#30]: zero-row export writes valid metadata.json with empty snapshot; skips manifest list entirely
 // [PR#39]: F_UNLCK path wrapped in try/catch; on failure: unlink tmpfile, AbortMultipartUpload, return HA_ERR_GENERIC
+// [PR#40]: MYSQL_SYSVAR_LONGLONG with min/max enforcement; SET GLOBAL parquet_iceberg_flush_bytes supported

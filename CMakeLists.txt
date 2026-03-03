@@ -91,5 +91,3 @@ if(BUILD_STANDALONE)
         LIBRARY DESTINATION lib/plugin
     )
 endif()
-
-# [PR#43]: sources moved to src/ to match storage/example/ convention

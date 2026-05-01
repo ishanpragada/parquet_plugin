@@ -38,6 +38,10 @@ public:
 
     ~IcebergMetadata() = default;
 
+    // Load existing table metadata from S3 for snapshot chaining.
+    // Returns false if no existing table is found (first write).
+    bool LoadExistingMetadata();
+
     // Write a new snapshot that adds the given data files.
     // This creates manifest, manifest-list, and metadata JSON files
     // and uploads them all to S3.
@@ -80,7 +84,9 @@ private:
     std::shared_ptr<S3Manager> s3_;
 
     std::string table_uuid_;
-    int         metadata_version_ = 0;
+    int         metadata_version_  = 0;
+    int64_t     last_snapshot_id_  = -1;   // -1 = no parent (first snapshot)
+    int64_t     last_seq_number_   = 0;
     std::string current_metadata_key_;
 
     // Accumulated snapshot history

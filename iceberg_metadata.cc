@@ -336,3 +336,20 @@ bool IcebergMetadata::WriteTableMetadata(
 
 // [PR#33]: Trino 440 requires total-data-files and total-position-deletes in snapshot summary even when zero
 // [PR#35]: Trino 440 requires these keys even at zero; DuckDB and Spark are lenient, Trino is not
+
+// ---------------------------------------------------------------------------
+// feat/incremental-append — WIP
+// ---------------------------------------------------------------------------
+bool IcebergMetadata::LoadExistingMetadata() {
+    // TODO: implement snapshot chaining
+    //   1. GET s3://{table_location_}/metadata/version-hint.text
+    //      → parse integer N
+    //   2. GET s3://{table_location_}/metadata/vN.metadata.json
+    //      → parse last-sequence-number, current-snapshot-id, snapshots[]
+    //   3. Populate: last_snapshot_id_, last_seq_number_, snapshots_, metadata_version_
+    //   4. Return true; CommitSnapshot will set parent-snapshot-id = last_snapshot_id_
+    //
+    // If version-hint.text does not exist → first write, return false (no error).
+    return false;
+}
+

@@ -336,3 +336,15 @@ bool IcebergMetadata::WriteTableMetadata(
 
 // [PR#33]: Trino 440 requires total-data-files and total-position-deletes in snapshot summary even when zero
 // [PR#35]: Trino 440 requires these keys even at zero; DuckDB and Spark are lenient, Trino is not
+
+// ---------------------------------------------------------------------------
+// feat/partitioning — WIP
+// ---------------------------------------------------------------------------
+void IcebergMetadata::SetPartitionSpec(std::vector<PartitionField> fields) {
+    // TODO: wire partition_fields_ into:
+    //   1. BuildSchemaJson() → "partition-spec" array in metadata JSON
+    //   2. WriteManifest()   → data_file.partition struct per data file
+    //   3. ha_parquet::create() → parse PARTITION BY clause from DDL
+    partition_fields_ = std::move(fields);
+}
+

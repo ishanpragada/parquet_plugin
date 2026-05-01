@@ -28,7 +28,26 @@ struct DataFileInfo {
     int64_t     file_size_bytes;
 };
 
-class IcebergMetadata {
+class IcebergMetadata
+// ---------------------------------------------------------------------------
+// Partition support (feat/partitioning — in progress)
+// ---------------------------------------------------------------------------
+enum class PartitionTransform {
+    IDENTITY,
+    YEAR, MONTH, DAY, HOUR,   // temporal
+    BUCKET,                   // BUCKET(N) — requires transform_param
+    TRUNCATE                  // TRUNCATE(W) — requires transform_param
+};
+
+struct PartitionField {
+    int                source_id  = 0;   // Iceberg field ID of the source column
+    int                field_id   = 0;   // unique ID for this partition field
+    std::string        name;
+    PartitionTransform transform  = PartitionTransform::IDENTITY;
+    int                transform_param = 0;  // for BUCKET(N) and TRUNCATE(W)
+};
+
+ {
 public:
     // `table_location` is the S3 prefix: s3://bucket/warehouse/db/table
     // `schema`         is the Arrow schema
@@ -42,6 +61,9 @@ public:
     // This creates manifest, manifest-list, and metadata JSON files
     // and uploads them all to S3.
     bool CommitSnapshot(const std::vector<DataFileInfo> &data_files);
+
+    // Set partition specification (empty = unpartitioned, which is the default)
+    void SetPartitionSpec(std::vector<PartitionField> fields);
 
     // Get the table UUID
     const std::string &table_uuid() const { return table_uuid_; }
@@ -76,6 +98,7 @@ private:
     static int64_t NowMillis();
 
     std::string table_location_;
+    std::vector<PartitionField> partition_fields_;  // empty = unpartitioned
     std::shared_ptr<arrow::Schema> schema_;
     std::shared_ptr<S3Manager> s3_;
 
